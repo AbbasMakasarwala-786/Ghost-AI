@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg-base: #080809;
+  --color-bg-surface: #111114;
+  --color-bg-elevated: #18181c;
+  --color-bg-subtle: #1e1e23;
+  --color-border-default: #2a2a30;
+  --color-border-subtle: #3a3a42;
+  --color-text-primary: #f0f0f4;
+  --color-text-secondary: #c0c0cc;
+  --color-text-muted: #808090;
+  --color-text-faint: #505060;
+  --color-accent-primary: #00c8d4;
+  --color-accent-primary-dim: rgba(0, 200, 212, 0.12);
+  --color-accent-ai: #6457f9;
+  --color-accent-ai-text: #8b82ff;
+  --color-state-error: #ff4d4f;
+  --color-state-success: #34d399;
+  --color-state-warning: #fbbf24;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --radius: 0.75rem;
+  --background: #080809;
+  --foreground: #f0f0f4;
+  --card: #111114;
+  --card-foreground: #f0f0f4;
+  --popover: #111114;
+  --popover-foreground: #f0f0f4;
+  --primary: #00c8d4;
+  --primary-foreground: #080809;
+  --secondary: #1e1e23;
+  --secondary-foreground: #f0f0f4;
+  --muted: #1e1e23;
+  --muted-foreground: #808090;
+  --accent: #1e1e23;
+  --accent-foreground: #f0f0f4;
+  --destructive: #ff4d4f;
+  --destructive-foreground: #ffffff;
+  --border: #2a2a30;
+  --input: #2a2a30;
+  --ring: #00c8d4;
+  --chart-1: #00c8d4;
+  --chart-2: #6457f9;
+  --chart-3: #34d399;
+  --chart-4: #ff990a;
+  --chart-5: #ff6166;
+
+  --bg-base: #080809;
+  --bg-surface: #111114;
+  --bg-elevated: #18181c;
+  --bg-subtle: #1e1e23;
+  --border-default: #2a2a30;
+  --border-subtle: #3a3a42;
+  --text-primary: #f0f0f4;
+  --text-secondary: #c0c0cc;
+  --text-muted: #808090;
+  --text-faint: #505060;
+  --accent-primary: #00c8d4;
+  --accent-primary-dim: rgba(0, 200, 212, 0.12);
+  --accent-ai: #6457f9;
+  --accent-ai-text: #8b82ff;
+  --state-error: #ff4d4f;
+  --state-success: #34d399;
+  --state-warning: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clerk global overrides */
+.cl-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.cl-headerTitle,
+.cl-headerSubtitle,
+.cl-formFieldLabel,
+.cl-formFieldInput,
+.cl-formButtonPrimary,
+.cl-formButtonReset,
+.cl-footer,
+.cl-footerActionText,
+.cl-footerActionLink,
+.cl-dividerLine,
+.cl-dividerText,
+.cl-identityPreviewText,
+.cl-identityPreviewEditButton,
+.cl-socialButtonsBlockButton,
+.cl-socialButtonsBlockButtonText,
+.cl-formFieldErrorText,
+.cl-formFieldHintText,
+.cl-profileSectionTitle,
+.cl-profileSectionTitleText,
+.cl-profileSectionContentText,
+.cl-menuButton,
+.cl-userButtonBox,
+.cl-userButtonOuterIdentifier,
+.cl-userPreviewMainIdentifier,
+.cl-userPreviewSecondaryIdentifier,
+.cl-badge,
+.cl-selectButton__imageUrl,
+.cl-selectButton__imagePath,
+.cl-selectButton__provider {
+  color: var(--text-primary) !important;
+}
+
+.cl-headerSubtitle,
+.cl-footerActionText,
+.cl-dividerText,
+.cl-formFieldHintText,
+.cl-userButtonOuterIdentifier,
+.cl-userPreviewSecondaryIdentifier,
+.cl-formFieldLabel {
+  color: var(--text-muted) !important;
+}
+
+.cl-footerActionLink,
+.cl-identityPreviewEditButton,
+.cl-formResendCodeLink,
+.cl-unsafeLink {
+  color: var(--accent-primary) !important;
+}
+
+.cl-formButtonPrimary {
+  background: var(--accent-primary) !important;
+  color: var(--bg-base) !important;
+  border: none !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background: color-mix(in srgb, var(--accent-primary) 90%, transparent) !important;
+}
+
+.cl-formFieldInput {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-default) !important;
+  color: var(--text-primary) !important;
+}
+
+.cl-formFieldInput::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.cl-formFieldInput:focus {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 1px var(--accent-primary) !important;
+}
+
+.cl-socialButtonsBlockButton {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-default) !important;
+  color: var(--text-secondary) !important;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background: var(--bg-elevated) !important;
+}
+
+.cl-dividerLine {
+  background: var(--border-default) !important;
+}
+
+.cl-dividerText {
+  background: var(--bg-base) !important;
+  color: var(--text-muted) !important;
+}
+
+.cl-footer {
+  background: transparent !important;
+  border-top-color: var(--border-default) !important;
+}
+
+.cl-internal-branding {
+  display: none !important;
+}
+
+.cl-badge__primary {
+  background: var(--accent-primary-dim) !important;
+  color: var(--accent-primary) !important;
+}
+
+.cl-menuButton__signOut {
+  color: var(--state-error) !important;
+}
+
+/* UserButton dropdown menu */
+.cl-userButtonPopoverMain {
+  background: #111114 !important;
+  border-color: #2a2a30 !important;
+}
+
+.cl-userButtonPopoverActionButton {
+  color: #f0f0f4 !important;
+}
+
+.cl-userButtonPopoverActionButtonText {
+  color: #f0f0f4 !important;
+}
+
+.cl-userButtonPopoverActionButton:hover {
+  background: #1e1e23 !important;
+}
+
+.cl-userButtonPopoverFooter {
+  background: #111114 !important;
+  border-top-color: #2a2a30 !important;
+}
+
+.cl-userButtonPopoverFooterText {
+  color: #808090 !important;
+}
+
+.cl-userButtonPopoverFooterText a,
+.cl-internal-clerkLink {
+  color: #00c8d4 !important;
+}
+
+.cl-developmentMode,
+.cl-internal-developmentMode {
+  color: #808090 !important;
+}
+
+.cl-userButtonPopoverCard {
+  background: #111114 !important;
+}
+
+.cl-userButtonPopoverActions {
+  background: #111114 !important;
+}
+
+.cl-userButtonPopoverFooter a {
+  color: #00c8d4 !important;
+}
+
+.cl-clerkPoweredByClerk {
+  color: #808090 !important;
+}
+
+.cl-clerkPoweredByClerk a {
+  color: #00c8d4 !important;
+}
+
+/* Catch-all for any remaining black text in Clerk popovers */
+.cl-userButtonPopoverMain *,
+.cl-userButtonPopoverCard * {
+  color: inherit;
+}
+
+.cl-userButtonPopoverMain {
+  color: #f0f0f4 !important;
 }
